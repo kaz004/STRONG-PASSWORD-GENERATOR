@@ -76,3 +76,8 @@ test("breach check sends only a hash prefix", async () => {
   assert.equal(url, "https://api.pwnedpasswords.com/range/5BAA6");
   assert.equal(count, 42);
 });
+
+test("a missing length is an error, not an endless loop", () => {
+  assert.throws(() => generatePassword({ lower: true, length: NaN }), /length/);
+  assert.throws(() => generatePassword({ lower: true }), /length/);
+});
