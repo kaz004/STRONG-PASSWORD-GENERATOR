@@ -1,5 +1,7 @@
 # Strong Password Generator
 
+![The extension popup with a password that fits the site](docs/popup.png)
+
 A browser extension that makes strong passwords to fit the site you are on, then fills them in.
 
 Many generators ignore the site's rules, so you get a password the form rejects. This one reads the
