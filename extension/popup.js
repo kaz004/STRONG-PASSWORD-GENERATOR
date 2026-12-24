@@ -10,17 +10,18 @@ let field = null; // the site's password field, when the page has one
 let current = "";
 
 function readSettings() {
-  const { mode, length, groups, lower, upper, digits, symbols, avoidAmbiguous } = form.elements;
+  // namedItem, because form.elements.length is the number of controls, not the slider.
+  const input = (name) => form.elements.namedItem(name);
   return {
-    mode: mode.value, length: Number(length.value), groups: Number(groups.value),
-    lower: lower.checked, upper: upper.checked, digits: digits.checked,
-    symbols: symbols.checked, avoidAmbiguous: avoidAmbiguous.checked,
+    mode: input("mode").value, length: Number(input("length").value), groups: Number(input("groups").value),
+    lower: input("lower").checked, upper: input("upper").checked, digits: input("digits").checked,
+    symbols: input("symbols").checked, avoidAmbiguous: input("avoidAmbiguous").checked,
   };
 }
 
 function applySettings(saved) {
   for (const [name, value] of Object.entries(saved)) {
-    const input = form.elements[name];
+    const input = form.elements.namedItem(name);
     if (!input) continue;
     if (typeof value === "boolean") input.checked = value;
     else input.value = value;

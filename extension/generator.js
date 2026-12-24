@@ -35,6 +35,7 @@ export function characterSets(options) {
 export function generatePassword(options) {
   const sets = characterSets(options);
   if (sets.length === 0) throw new Error("Choose at least one kind of character.");
+  if (!Number.isFinite(options.length)) throw new Error("Choose a length.");
   const length = Math.min(LIMITS.max, Math.max(LIMITS.min, sets.length, Math.trunc(options.length)));
   const pool = sets.join("");
   for (;;) {
