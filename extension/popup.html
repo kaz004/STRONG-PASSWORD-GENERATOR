@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Strong Password Generator</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <p id="site" class="site">Works on any site</p>
+
+      <output id="password" class="password" aria-live="polite"></output>
+      <div class="meter" data-level="0"><i></i><i></i><i></i><i></i></div>
+      <p id="strength" class="strength"></p>
+
+      <div class="actions">
+        <button id="fill" class="primary" type="button" hidden>Fill on this page</button>
+        <button id="copy" type="button">Copy</button>
+        <button id="again" type="button">New password</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+
+      <form id="settings">
+        <fieldset class="modes">
+          <legend>Style</legend>
+          <label><input type="radio" name="mode" value="random" checked> Random</label>
+          <label><input type="radio" name="mode" value="memorable"> Easy to type</label>
+        </fieldset>
+
+        <div id="random-options">
+          <label class="length">Length <b id="length-value">20</b>
+            <input type="range" name="length" min="8" max="64" value="20">
+          </label>
+          <div class="checks">
+            <label><input type="checkbox" name="lower" checked> a–z</label>
+            <label><input type="checkbox" name="upper" checked> A–Z</label>
+            <label><input type="checkbox" name="digits" checked> 0–9</label>
+            <label><input type="checkbox" name="symbols" checked> Symbols</label>
+            <label class="wide"><input type="checkbox" name="avoidAmbiguous"> Skip lookalikes (I l 1 O 0)</label>
+          </div>
+        </div>
+        <label id="memorable-options" class="length" hidden>Words <b id="groups-value">4</b>
+          <input type="range" name="groups" min="3" max="8" value="4">
+        </label>
+      </form>
+
+      <details>
+        <summary>Check a password you already use</summary>
+        <form id="check">
+          <label for="existing">Password to check</label>
+          <input id="existing" type="password" autocomplete="off" required>
+          <button type="submit">Check for leaks</button>
+          <p id="check-result" role="status"></p>
+          <p class="note">The password stays on this device. Only 5 characters of its hash are sent to Have I Been Pwned.</p>
+        </form>
+      </details>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
